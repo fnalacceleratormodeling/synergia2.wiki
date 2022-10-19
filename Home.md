@@ -2,7 +2,7 @@
 Please see [this page](build) for build instructions.
 
 ## Writing a Synergia Simulation
-Here is a simple example to give an idea of how to compose a simulation with Synergia3 : [example](writing-a-synergia-simulation).
+Here is a simple example to give an idea of how to compose a simulation with Synergia3 : [example](FODO-example-in-Python).
 
 ## Modules
 The functionality provided by various Synergia3 modules is documented in the following pages:
