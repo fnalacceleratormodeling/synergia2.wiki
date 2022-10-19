@@ -1,1 +1,8 @@
-Modules
+- [Modules](#explanation)
+  - [Lattice](#lattice)
+  - [Bunch](#bunch)
+  - [Populate Bunch Data](#populate-bunch-data)
+  - [Bunch_simulator](#bunch_simulator)
+  - [Diagnostics](#diagnostics)
+  - [Propagator and Space Charge Operators](#propagator-and-space-charge-operators)
+  - [Propagate](#propagate)
