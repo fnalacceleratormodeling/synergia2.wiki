@@ -6,4 +6,4 @@ Synergia3 provides the following space charge operators:
  - 2D operators
  	- 2D Open Hockney
 	- 2D KV
- - Impedance
+ - Impedance operator
