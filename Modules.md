@@ -4,7 +4,7 @@ The functionality provided by various Synergia3 modules is documented in the fol
    * [Populate Bunch Data](populate)
    * [Bunch simulator](bunchsim)
    * [Diagnostics](diagnostics)
-   * [Space Charge Operators](spacechargeops)
+   * [Space Charge Operators](Space-Charge-Operators)
    * [Propagator](propagator)
    * [Advanced Topics](advanced-topics)
    * [API References](api-and-class-references)
