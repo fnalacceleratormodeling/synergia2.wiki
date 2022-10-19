@@ -104,3 +104,30 @@ def main():
 
 main()
 ```
+
+### Run the script
+
+Now we have our first `Synergia` simulation script. Run the simulation with,
+
+```
+python3 fodo.py
+```
+
+It should produce outputs like,
+
+```
+Propagator: starting turn 1, final turn 10
+
+Propagator: turn 1/inf., time = 0.278s, macroparticles = (1048576) / ()
+Propagator: turn 2/inf., time = 0.247s, macroparticles = (1048576) / ()
+Propagator: turn 3/inf., time = 0.300s, macroparticles = (1048576) / ()
+Propagator: turn 4/inf., time = 0.351s, macroparticles = (1048576) / ()
+Propagator: turn 5/inf., time = 0.308s, macroparticles = (1048576) / ()
+Propagator: turn 6/inf., time = 0.275s, macroparticles = (1048576) / ()
+Propagator: turn 7/inf., time = 0.272s, macroparticles = (1048576) / ()
+Propagator: turn 8/inf., time = 0.259s, macroparticles = (1048576) / ()
+Propagator: turn 9/inf., time = 0.249s, macroparticles = (1048576) / ()
+Propagator: turn 10/inf., time = 0.263s, macroparticles = (1048576) / ()
+Propagator: maximum number of turns reached
+Propagator: total time = 2.940s
+```
