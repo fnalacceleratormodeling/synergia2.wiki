@@ -1,10 +1,10 @@
 # [Build](build)
 
 # [Modules](modules)
-   * [Lattice]
-   * [Bunch]
-   * [Populate Bunch Data]
-   * [Bunch simulator]
-   * [Diagnostics]
-   * [Propagator and Space Charge Operators]
-   * [Propagate]
+   * [Lattice](lattice)
+   * [Bunch](bunch)
+   * [Populate Bunch Data](populate)
+   * [Bunch simulator](bunchsim)
+   * [Diagnostics](diagnostics)
+   * [Space Charge Operators](spacechargeops)
+   * [Propagator](propagator)
