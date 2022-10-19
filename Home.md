@@ -17,4 +17,4 @@ The functionality provided by various Synergia3 modules is documented in the fol
    * [API References](api-and-class-references)
 
 ## Misc
-Please see [this page](useful-github-stuff) for use Github features used in the project.
+Please see [this page](misc) for use Github features used in the project.
