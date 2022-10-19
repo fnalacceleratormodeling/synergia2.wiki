@@ -1,4 +1,5 @@
-### [Build](build)
+### Build
+Please see [this page](build) for build instructions
 
 ### [Writing a Synergia Simulation](writing-a-synergia-simulation)
 
