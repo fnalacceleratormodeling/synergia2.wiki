@@ -2,7 +2,7 @@
 Please see [this page](build) for build instructions.
 
 ## Writing a Synergia Simulation
-Here is a simple example to give an idea of how to compose a simulation with Synergia3 : [Writing a Synergia Simulation](writing-a-synergia-simulation).
+Here is a simple example to give an idea of how to compose a simulation with Synergia3 : [example](writing-a-synergia-simulation).
 
 ## [Modules](modules)
    * [Lattice](lattice)
