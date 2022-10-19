@@ -1,9 +1,10 @@
-### Build
-Please see [this page](build) for build instructions
+## Build
+Please see [this page](build) for build instructions.
 
-### [Writing a Synergia Simulation](writing-a-synergia-simulation)
+## Writing a Synergia Simulation
+Here is a simple example to give an idea of how to compose a simulation with Synergia3 : [Writing a Synergia Simulation](writing-a-synergia-simulation).
 
-### [Modules](modules)
+## [Modules](modules)
    * [Lattice](lattice)
    * [Bunch](bunch)
    * [Populate Bunch Data](populate)
@@ -14,4 +15,4 @@ Please see [this page](build) for build instructions
    * [Advanced Topics](advanced-topics)
    * [API References](api-and-class-references)
 
-### [Misc](misc)
+## [Misc](misc)
