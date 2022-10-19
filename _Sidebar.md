@@ -1,6 +1,6 @@
 # [Build](build)
 
-# [FODO example in Python](writing-a-synergia-simulation)
+# [FODO example in Python](FODO-example-in-Python)
 
 # [Modules](modules)
    * [Lattice](lattice)
