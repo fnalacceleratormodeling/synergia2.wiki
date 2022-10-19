@@ -1,8 +1,8 @@
-# [Build](build)
+### [Build](build)
 
-# [Writing a Synergia Simulation](writing-a-synergia-simulation)
+### [Writing a Synergia Simulation](writing-a-synergia-simulation)
 
-# [Modules](modules)
+### [Modules](modules)
    * [Lattice](lattice)
    * [Bunch](bunch)
    * [Populate Bunch Data](populate)
@@ -13,4 +13,4 @@
    * [Advanced Topics](advanced-topics)
    * [API References](api-and-class-references)
 
-# [Misc](misc)
+### [Misc](misc)
