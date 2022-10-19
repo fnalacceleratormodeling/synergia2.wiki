@@ -2,7 +2,7 @@ The functionality provided by various Synergia3 modules is documented in the fol
    * [Lattice](lattice)
    * [Bunch](bunch)
    * [Populate Bunch Data](populate)
-   * [Bunch simulator](bunchsim)
+   * [Bunch simulator](Bunch-Simulator)
    * [Diagnostics](diagnostics)
    * [Space Charge Operators](Space-Charge-Operators)
    * [Propagator](propagator)
