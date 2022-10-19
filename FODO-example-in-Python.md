@@ -1,4 +1,6 @@
-### A FODO example in Python
+### Description
+
+In the following example, a bunch of 1 million particles is created and populated with the given mean and covariances. This bunch will propagate through a simple focusing-drift-defocusing-drift, or `FODO` lattice for 10 turns. At each turn, a full particle diagnostic will be performed and saved in the `diag_full.h5` file. After 10 turns, it writes a checkpoint save of the current state of the simulation so it can resume later.
 
 ```python
 #!/usr/bin/env python3
