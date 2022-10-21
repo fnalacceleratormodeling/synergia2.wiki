@@ -13,12 +13,18 @@ Finally, the installations of synergia3 on Wilson Cluster alreaedy include an ap
 A rough overview of the control flow for this solver is as follows:
 
 ```mermaid
-graph TD;
-    subgraph global-operations
-    A[Update Domain]
-    end
+graph LR;
     subgraph subcomm-operations
     B[Recompute matrix];
+    end
+    subgraph global-operations
+    direction BT
+    A[Update Domain]
+    F[Gather charge density on all subcomms]
+    end
+    subgraph local-operations
+    direction TB
+    E(Deposit bunch)
     end
     A[Update Domain]-->B[Recompute matrix];
     subgraph subcomm-operations
@@ -27,12 +33,9 @@ graph TD;
     C[Reuse Preconditioner]-->G[Solve linear system]
     D[Recompute Preconditioner]-->G[Solve linear system];
     end
-    subgraph local-operations
-    E(Deposit bunch)
-    end
     subgraph subcomm-operations
-    E(Deposit bunch)-->F[Gather charge density on subcomms];
-    F[Gather charge density on subcomms]-->G[Solve linear system];
+    E(Deposit bunch)-->F[Gather charge density on all subcomms];
+    F[Gather charge density on all subcomms]-->G[Solve linear system];
     G[Solve linear system]-->H[Scatter phi to constituent ranks];
     end
     subgraph local-operations
