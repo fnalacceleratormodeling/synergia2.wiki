@@ -34,8 +34,6 @@ graph LR;
     B[Recompute matrix]-->D[Recompute Preconditioner];
     C[Reuse Preconditioner]-->G[Solve linear system]
     D[Recompute Preconditioner]-->G[Solve linear system];
-    end
-    subgraph subcomm-operations
     E(Deposit bunch)-->F[Gather charge density on all subcomms];
     F[Gather charge density on all subcomms]-->G[Solve linear system];
     G[Solve linear system]-->H[Scatter phi to constituent ranks];
