@@ -67,7 +67,7 @@ There are two data transferst that occur within each solve:
 * Charge density accumunation on each subcommunicator
 * Phi accumulation on each MPI rank within a subcommunicator.
 
-Both of these transfers are implemented using PETSc Star Forest [[1](https://petsc.org/release/docs/manualpages/PetscSF/PetscSF/)][[2](https://arxiv.org/abs/2102.13018)][[3](https://59a2.org/files/StarForest.pdf)] via the `VecScatter` routines [[4](https://petsc.org/main/docs/manualpages/PetscSF/VecScatter/)]. The first transfer involves performs only as much communication as is necessary when compared to the `AllReduce` based method used in the 3D Open Hockney solver.
+Both of these transfers are implemented using PETSc Star Forest [[1](https://petsc.org/release/docs/manualpages/PetscSF/PetscSF/)][[2](https://arxiv.org/abs/2102.13018)][[3](https://59a2.org/files/StarForest.pdf)] via the `VecScatter` routines [[4](https://petsc.org/main/docs/manualpages/PetscSF/VecScatter/)]. The first transfer involves performs only as much communication as is necessary when compared to the `MPI_AllReduce` based method used in the 3D Open Hockney solver.
 
 ### Linear solver details
 Algebraic multigrid preconditioning [[5](https://doi.org/10.1016/S0377-0427(00)00516-1)][[6](https://www.mcs.anl.gov/petsc/meetings/2016/slides/adams.pdf)][[3](https://petsc.org/main/docs/manualpages/PC/PCGAMG/)] is used to solve the linear system. We are currently investigating the use of direct solvers as well.
