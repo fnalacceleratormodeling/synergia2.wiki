@@ -49,6 +49,7 @@ graph LR;
 There are two data transferst that occur within each solve:
 * Charge density accumunation on each subcommunicator
 * Phi accumulation on each MPI rank within a subcommunicator.
+
 Both of these transfers are implemented using PETSc Star Forest [[1](https://petsc.org/release/docs/manualpages/PetscSF/PetscSF/)][[2](https://arxiv.org/abs/2102.13018)][[3](https://59a2.org/files/StarForest.pdf)]. The first transfer involves performs only as much communication as is necessary when compared to the `AllReduce` based method used in the 3D Open Hockney solver.
 
 ### Linear solver details
