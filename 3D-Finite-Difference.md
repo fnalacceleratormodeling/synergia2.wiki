@@ -5,7 +5,7 @@ Let us remind ourselves that the Poisson Equation in 3D is : $\Delta[\phi] = -\r
 ## Using this solver
 To use the solver, one needs to have PETSc installed. The only dependencies required for PETSc are : an MPI installation and a set of BLAS/LAPACK libraries (Fortran compilers are not necessary!). PETSc can bootstrap these if needed as described [here](https://petsc.org/release/install/install_tutorial/). For use on NVIDIA GPUs, please configure PETSc with CUDA support.
 
-A second route is to use the [`spack`](https://spack.readthedocs.io/en/latest/) to install it and other dependencies required by Synergia3. For convience, we provide docker containers with all dependencies installed for `x86_64_v2` ISA [here](https://github.com/orgs/fnalacceleratormodeling/packages?repo_name=synergia2-containers). These docker containers are generated from `spack` environments that can be changed as needed. 
+A second route is to use the [`spack`](https://spack.readthedocs.io/en/latest/) to install it and other dependencies required by Synergia3. For convience, we provide docker containers with all dependencies installed for `x86_64_v2` ISA [here](https://github.com/orgs/fnalacceleratormodeling/packages?repo_name=synergia2-containers). These docker containers are generated from `spack` environments that can be changed as needed (available [here](https://github.com/fnalacceleratormodeling/synergia2-containers)).
 
 Finally, the installations of synergia3 on Wilson Cluster alreaedy include an appropriate build of PETSc included with them.
 
