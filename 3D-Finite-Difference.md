@@ -20,7 +20,7 @@ graph TD;
     subgraph subcomm-operations
     B[Recompute-matrix];
     end
-    Update-Domain-->A[Recompute-matrix];
+    A[Update Domain]-->B[Recompute-matrix];
     subgraph subcomm-operations
     B[Recompute-matrix]-->C[Recompute-Preconditioner];
     B[Recompute-matrix]-->D[Reuse-Preconditioner];
