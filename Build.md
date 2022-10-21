@@ -203,7 +203,7 @@ The following platforms have been supported in the past, but their support has l
 These instructions may no longer work.
 If you are trying to install on one of these platforms and encounter a problem, please contact us by creating an issue on GitHub, to start a discussion on whether reviving support is feasible.
 
-### 4. Cori - KNL (obsolete, needs update):
+#### 4. Cori - KNL (obsolete, needs update):
 
     module load cmake
     module switch craype-haswell craype-mic-knl
@@ -218,7 +218,7 @@ If you are trying to install on one of these platforms and encounter a problem, 
     CC=cc CXX=CC cmake -DEIGEN3_INCLUDE_DIR:PATH=~/local/include/eigen3 -DFFTW3_LIBRARY_DIRS:PATH=${FFTW_ROOT}/lib -DKokkos_ENABLE_OPENMP=on ../synergia2/
 
 
-### 5. Power9 (obsolete, needs update):
+#### 5. Power9 (obsolete, needs update):
 
     export SYN_SRC=/path/to/synergia
     export LOCAL_ROOT=/data/qlu/local
