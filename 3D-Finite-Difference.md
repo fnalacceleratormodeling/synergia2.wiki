@@ -52,3 +52,4 @@ There are two data transferst that occur within each solve:
 Both of these transfers are implemented using PETSc Star Forest.
 
 ### Linear solver details
+Algebraic multigrid preconditioning is used to solve the linear system. We are currently investigating the use of direct solvers as well.
