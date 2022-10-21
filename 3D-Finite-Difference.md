@@ -21,13 +21,11 @@ graph LR;
     B[Recompute matrix];
     end
     subgraph global-operations
-    direction BT
     A[Update Domain]
     F[Gather charge density on all subcomms]
     end
     subgraph local-operations
-    direction TB
-    E(Deposit bunch)
+    A[Update Domain]-->E(Deposit bunch)
     I(Electric fields calculation)
     J(Apply kick to particles in bunch)
     end
