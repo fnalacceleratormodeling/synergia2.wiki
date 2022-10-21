@@ -13,17 +13,18 @@ Finally, the installations of synergia3 on Wilson Cluster alreaedy include an ap
 A rough overview of the control flow for this solver is as follows:
 
 ```mermaid
+%%{init: {'theme':'base'}}%%
 graph TD;
-    Update-Domain-->[Recompute-matrix];
-    [Recompute-matrix]-->[Recompute-Preconditioner];
-    [Recompute-matrix]-->[Reuse-Preconditioner];
-    [Recompute-Preconditioner]-->(Deposit-bunch);
-    [Reuse-Preconditioner]-->(Deposit-bunch);
-    (Deposit-bunch)-->|Build-charge-density-on-subcomms|;
-    |Build-charge-density-on-subcomms|-->|Solve-on-each-subcomm|;
-    |Solve-on-each-subcomm|-->|Phi-subcomm-to-local|;
-    |Phi-subcomm-to-local|-->(E-fields-on-each-rank);
-    (E-fields-on-each-rank)-->(Kick-update-bunch);
+    Update-Domain-->A[Recompute-matrix];
+    A[Recompute-matrix]-->B[Recompute-Preconditioner];
+    A[Recompute-matrix]-->C[Reuse-Preconditioner];
+    B[Recompute-Preconditioner]-->D(Deposit-bunch);
+    C[Reuse-Preconditioner]-->D(Deposit-bunch);
+    D(Deposit-bunch)-->E{Build-charge-density-on-subcomms};
+    E{Build-charge-density-on-subcomms}-->F{Solve-on-each-subcomm};
+    F{Solve-on-each-subcomm}-->G{Phi-subcomm-to-local};
+    G{Phi-subcomm-to-local}-->H(E-fields-on-each-rank);
+    H(E-fields-on-each-rank)-->I(Kick-update-bunch);
 ```
 
 ### MPI communications within the solver
