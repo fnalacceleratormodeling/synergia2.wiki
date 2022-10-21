@@ -15,27 +15,29 @@ A rough overview of the control flow for this solver is as follows:
 ```mermaid
 graph TD;
     subgraph global-operations
-    Update-Domain
+    A[Update Domain]
     end
     subgraph subcomm-operations
-    A[Recompute-matrix];
+    B[Recompute-matrix];
     end
     Update-Domain-->A[Recompute-matrix];
     subgraph subcomm-operations
-    A[Recompute-matrix]-->B[Recompute-Preconditioner];
-    A[Recompute-matrix]-->C[Reuse-Preconditioner];
+    B[Recompute-matrix]-->C[Recompute-Preconditioner];
+    B[Recompute-matrix]-->D[Reuse-Preconditioner];
+    C[Recompute-Preconditioner]-->G[Solve-on-each-subcomm];
+    D[Reuse-Preconditioner]-->G[Solve-on-each-subcomm]
     end
     subgraph local-operations
-    D(Deposit-bunch)
+    E(Deposit-bunch)
     end
     subgraph subcomm-operations
-    D(Deposit-bunch)-->E[Build-charge-density-on-subcomms];
-    E[Build-charge-density-on-subcomms]-->F[Solve-on-each-subcomm];
-    F[Solve-on-each-subcomm]-->G[Phi-subcomm-to-local];
+    E(Deposit-bunch)-->F[Build-charge-density-on-subcomms];
+    F[Build-charge-density-on-subcomms]-->G[Solve-on-each-subcomm];
+    G[Solve-on-each-subcomm]-->H[Phi-subcomm-to-local];
     end
     subgraph local-operations
-    G[Phi-subcomm-to-local]-->H(E-fields-on-each-rank);
-    H(E-fields-on-each-rank)-->I(Kick-update-bunch);
+    H[Phi-subcomm-to-local]-->I(E-fields-on-each-rank);
+    I(E-fields-on-each-rank)-->J(Kick-update-bunch);
     end
 ```
 
