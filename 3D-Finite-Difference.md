@@ -5,6 +5,17 @@ Let us remind ourselves that the Poisson Equation in 3D is : $$\Delta\phi = -\rh
 
 Note that the scaled equation is implemented as it reduces the condition number of the matrix with $$\textrm{scaling factor} = \textrm{area of unit cell} = 1/(L_x * L_y * L_z)$$. 
 
+
+## Options
+| Option | Type |Description |
+|  :---:  | :---: | :---: |
+| shape | std::array<int, 3> | shape of the domain |
+| scale_thresholds |   std::array<double, 3> | threshold at which preconditioner is rebuilt |
+| domain_fixed | bool | use a fixed domain? |
+| n_sigma | double | size of domain is `n_sigma` times stddev along each dimension |
+| kick_scale | double | scale kicks by this factor |
+| comm_group_size | int | number of MPI ranks for each subcomminicator | 
+
 ## Using this solver
 To use the solver, one needs to have PETSc installed. The only dependencies required for PETSc are : an MPI installation and a set of BLAS/LAPACK libraries (Fortran compilers are not necessary!). PETSc can bootstrap these if needed as described [here](https://petsc.org/release/install/install_tutorial/). For use on NVIDIA GPUs, please configure PETSc with CUDA support.
 
