@@ -1,6 +1,6 @@
 A 3D Finite Difference space charge solver is optionally available in synergia3.
 
-Let us remind ourselves that the Poisson Equation in 3D is : $\Delta{\phi} = -\rho / \epsilon_0$, where $\phi$ refers to the potential, $\rho$ refers to the space charge density and $\epsilon_0$ is a normalization factor. This is solver over the domain: $-L_x/L_y/L_z < x,y,z < L_x/L_y/L_z$; with dirichlet boundary conditions, 0 at all boundaries. Note that the scaled equation is implemented, as it reduces the condition number of the matrix, scaling factor = area of unit cell = $1/(L_x * L_y * L_z)$. 
+Let us remind ourselves that the Poisson Equation in 3D is : $\Delta[\phi] = -\rho / \epsilon_0$, where $\phi$ refers to the potential, $\rho$ refers to the space charge density and $\epsilon_0$ is a normalization factor. This is solver over the domain: $-L_x/L_y/L_z < x,y,z < L_x/L_y/L_z$; with dirichlet boundary conditions, 0 at all boundaries. Note that the scaled equation is implemented, as it reduces the condition number of the matrix, scaling factor = area of unit cell = $1/(L_x * L_y * L_z)$. 
 
 ## Using this solver
 To use the solver, one needs to have PETSc installed. The only dependencies required for PETSc are : an MPI installation and a set of BLAS/LAPACK libraries (Fortran compilers are not necessary!). PETSc can bootstrap these if needed as described [here](https://petsc.org/release/install/install_tutorial/). For use on NVIDIA GPUs, please configure PETSc with CUDA support.
@@ -13,17 +13,16 @@ Finally, the installations of synergia3 on Wilson Cluster alreaedy include an ap
 A rough overview of the control flow for this solver is as follows:
 
 ```mermaid
-%%{init: {'theme':'base'}}%%
 graph TD;
     Update-Domain-->A[Recompute-matrix];
     A[Recompute-matrix]-->B[Recompute-Preconditioner];
     A[Recompute-matrix]-->C[Reuse-Preconditioner];
     B[Recompute-Preconditioner]-->D(Deposit-bunch);
     C[Reuse-Preconditioner]-->D(Deposit-bunch);
-    D(Deposit-bunch)-->E{Build-charge-density-on-subcomms};
-    E{Build-charge-density-on-subcomms}-->F{Solve-on-each-subcomm};
-    F{Solve-on-each-subcomm}-->G{Phi-subcomm-to-local};
-    G{Phi-subcomm-to-local}-->H(E-fields-on-each-rank);
+    D(Deposit-bunch)-->E[Build-charge-density-on-subcomms];
+    E[Build-charge-density-on-subcomms]-->F[Solve-on-each-subcomm];
+    F[Solve-on-each-subcomm]-->G[Phi-subcomm-to-local];
+    G[Phi-subcomm-to-local]-->H(E-fields-on-each-rank);
     H(E-fields-on-each-rank)-->I(Kick-update-bunch);
 ```
 
