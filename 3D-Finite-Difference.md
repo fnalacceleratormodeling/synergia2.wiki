@@ -1,6 +1,19 @@
 A 3D Finite Difference space charge solver is optionally available in synergia3.
 
-Let us remind ourselves that the Poisson Equation in 3D is : $\Delta{\phi} = -\rho / \epsilon_0$, where $\phi$ refers to the potential, $\rho$ refers to the space charge density and $\epsilon_0$ is a normalization factor. This is solver over the domain: $-L_x/L_y/L_z < x,y,z < L_x/L_y/L_z$; with dirichlet boundary conditions, 0 at all boundaries. 
+Let us remind ourselves that the Poisson Equation in 3D is : $\Delta{\phi} = -\rho / \epsilon_0$, where $\phi$ refers to the potential, $\rho$ refers to the space charge density and $\epsilon_0$ is a normalization factor. This is solver over the domain: $-L_x/L_y/L_z < x,y,z < L_x/L_y/L_z$; with dirichlet boundary conditions, 0 at all boundaries.Note that the scaled equation is implemented, as it reduces the condition number of the matrix, $scaling factor = area$ of unit $cell = 1/(L_x * L_y * L_z)$. 
 
-Note that the scaled equation is implemented, as it reduces the condition number of the matrix, $scaling factor = area$ of unit $cell = 1/(L_x * L_y * L_z)$.
- 
+
+## Using this solver
+To use the solver, one needs to have PETSc installed. The only dependency required for PETSc are : an MPI installation and a set of BLAS/LAPACK libraries (Fortran compilers are not necessary!). PETSc can bootstrap these if needed as described [here](https://petsc.org/release/install/install_tutorial/). For use on NVIDIA GPUs, please configure PETSc with CUDA support.
+
+A second route is to use the [`spack`](https://spack.readthedocs.io/en/latest/) to install it and other dependencies required by Synergia3. For convience, we provide docker containers with all dependencies installed for `x86_64_v2` ISA [here](https://github.com/orgs/fnalacceleratormodeling/packages?repo_name=synergia2-containers). These docker containers are generated from `spack` environments that can be changed as needed. 
+
+Finally, the installations of synergia3 on Wilson Cluster alreaedy include an appropriate build of PETSc included with them.
+
+## Implementation details
+A rough overview of the control flow for this solver is as follows:
+
+
+### MPI communications within the solver
+
+### Linear solver details
