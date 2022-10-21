@@ -25,6 +25,8 @@ graph LR;
     subgraph local-operations
     direction TB
     E(Deposit bunch)
+    I(Electric fields calculation)
+    J(Apply kick to particles in bunch)
     end
     A[Update Domain]-->B[Recompute matrix];
     subgraph subcomm-operations
