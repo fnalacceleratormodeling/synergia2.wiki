@@ -14,9 +14,9 @@ A rough overview of the control flow for this solver is as follows:
 
 ```mermaid
 graph TD;
-    UpdateDomain-->Recomputematrix;
-    Recomputematrix-->RecomputePreconditioner;
-    Recomputematrix-->ReusePreconditioner;
+    Update-Domain-->Recompute-matrix;
+    Recompute-matrix-->Recompute-Preconditioner;
+    Recompute-matrix-->Reuse-Preconditioner;
 ```
 
 ### MPI communications within the solver
