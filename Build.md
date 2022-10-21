@@ -1,10 +1,22 @@
 # Build Instructions
 
-## 0a. Path for non-system packages
+## Prebuilt installations
+
+Wilson Cluster: See [here](https://github.com/fnalacceleratormodeling/synergia2-provisioning/tree/master/devel-3-on-wc).
+
+Docker images for `x86_64_v2` ISA: See [here](https://github.com/fnalacceleratormodeling/synergia2-containers).
+
+## Build Recipies for popular platorms
+
+Available in the [synergia2-provisioning](https://github.com/fnalacceleratormodeling/synergia2-provisioning) repository.
+
+## Build from source
+
+### 0a. Path for non-system packages
 
     export LOCAL_ROOT=/path/to/local/packages
 
-## 0b. Clone repository
+### 0b. Clone repository
 
 Git 2.13 and later,
 
@@ -20,7 +32,7 @@ Or manually init and update submodules,
     cd synergia2
     git submodule update --init --recursive
 
-## 0c. Update local repo
+### 0c. Update local repo
 
 In one command
 
@@ -31,7 +43,7 @@ or,
     git pull
     git submodule update
 
-## 1. General Linux:
+### 1. General Linux:
 
     CC=gcc CXX=g++ \
     cmake -DCMAKE_INSTALL_PREFIX=$LOCAL_ROOT \
@@ -83,7 +95,7 @@ We allow external installations of cereal and pybind11 (for building the python 
 
 When running on a cluster that uses slurm as the resource allocation manger/job launch tool, we assume that the default launch flags for MPI programs is `srun --mpi=pmix_v3`. If you are using a different version of pmi2/pmix, please pass `-DSRUN_MPI_PMIX=...`.
 
-## 2. Ubuntu 20.04 LTS
+### 2. Ubuntu 20.04 LTS
 
 Out general philosophy is to use the package manager to install as many
 requirements as possible.
@@ -130,7 +142,7 @@ requirements as possible.
     # We build using the system compilers which are recent enough for our needs
     cmake -DCMAKE_BUILD_TYPE=Release -DKokkos_ENABLE_OPENMP=on /path/to/synergia/
 
-## 3. macOS (Intel and M1 Mac)
+### 3. macOS (Intel and M1 Mac)
 
 Our general philosophy is to use Homebrew to install as many requirements as possible.
 See [https://brew.sh](https://brew.sh) for instructions on the installation and use of Homebrew.
@@ -185,13 +197,13 @@ This can lead to incompatibilities between C++ libraries that are part of the OS
     # g++-11.
     CC=gcc-11 CXX=g++-11 cmake -DCMAKE_BUILD_TYPE=Release -DKokkos_ENABLE_OPENMP=on -DBUILD_PYTHON_BINDINGS=on /path/to/synergia/
 
-# Obsolete instructions
+### Obsolete instructions
 
 The following platforms have been supported in the past, but their support has lapsed.
 These instructions may no longer work.
 If you are trying to install on one of these platforms and encounter a problem, please contact us by creating an issue on GitHub, to start a discussion on whether reviving support is feasible.
 
-## 4. Cori - KNL (obsolete, needs update):
+### 4. Cori - KNL (obsolete, needs update):
 
     module load cmake
     module switch craype-haswell craype-mic-knl
@@ -206,7 +218,7 @@ If you are trying to install on one of these platforms and encounter a problem, 
     CC=cc CXX=CC cmake -DEIGEN3_INCLUDE_DIR:PATH=~/local/include/eigen3 -DFFTW3_LIBRARY_DIRS:PATH=${FFTW_ROOT}/lib -DKokkos_ENABLE_OPENMP=on ../synergia2/
 
 
-## 5. Power9 (obsolete, needs update):
+### 5. Power9 (obsolete, needs update):
 
     export SYN_SRC=/path/to/synergia
     export LOCAL_ROOT=/data/qlu/local
