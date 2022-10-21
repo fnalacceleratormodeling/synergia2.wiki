@@ -1,5 +1,6 @@
 # [Build](build)
   * [Dependencies](dependencies)
+  * [Spack](spack)
 
 # [FODO example in Python](FODO-example-in-Python)
 

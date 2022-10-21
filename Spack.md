@@ -1,0 +1,2 @@
+The [`spack`](https://spack.readthedocs.io/en/latest/) can be used to install it and other dependencies required by Synergia3. For convience, we provide docker containers with all dependencies installed for `x86_64_v2` ISA [here](https://github.com/orgs/fnalacceleratormodeling/packages?repo_name=synergia2-containers). These docker containers are generated from `spack` environments that can be changed as needed (available [here](https://github.com/fnalacceleratormodeling/synergia2-containers)).
+
