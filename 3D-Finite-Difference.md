@@ -52,4 +52,4 @@ There are two data transferst that occur within each solve:
 Both of these transfers are implemented using PETSc Star Forest [[1](https://petsc.org/release/docs/manualpages/PetscSF/PetscSF/)][[2](https://arxiv.org/abs/2102.13018)][[3](https://59a2.org/files/StarForest.pdf)]. The first transfer involves performs only as much communication as is necessary when compared to the `AllReduce` based method used in the 3D Open Hockney solver.
 
 ### Linear solver details
-Algebraic multigrid preconditioning is used to solve the linear system. We are currently investigating the use of direct solvers as well.
+Algebraic multigrid preconditioning [[1](https://doi.org/10.1016/S0377-0427(00)00516-1)][[2](https://www.mcs.anl.gov/petsc/meetings/2016/slides/adams.pdf)][[3](https://petsc.org/main/docs/manualpages/PC/PCGAMG/)] is used to solve the linear system. We are currently investigating the use of direct solvers as well.
