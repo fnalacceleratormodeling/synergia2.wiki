@@ -12,7 +12,12 @@ Finally, the installations of synergia3 on Wilson Cluster alreaedy include an ap
 ## Implementation details
 A rough overview of the control flow for this solver is as follows:
 
-
+```mermaid
+graph TD;
+    UpdateDomain-->Recomputematrix;
+    Recomputematrix-->RecomputePreconditioner;
+    Recomputematrix-->ReusePreconditioner;
+```
 
 ### MPI communications within the solver
 
