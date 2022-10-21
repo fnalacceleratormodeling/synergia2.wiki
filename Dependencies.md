@@ -8,4 +8,4 @@ We require:
 | HDF5 | HDF5 is a required dependency, but parallel HDF5 features are optional. |
 | Kokkos | Kokkos is a required dependency, which we vendor. Optionally, one may choose to use an existing installation of Kokkos if available via `-DUSE_EXTERNAL_KOKKOS=ON` |
 | Cereal | Cereal is a required dependency, which we vendor. Optionally, one may choose to use an existing installation of Cereal if available via `-DUSE_EXTERNAL_CEREAL=ON` |
-| FFTW3 | FFTW3 is a required dependency for host-only builds. We require MPI and OpenMP parallelism from FFTW.|
+| FFTW3 | FFTW3 is a required dependency for host-only builds. We require both MPI and OpenMP parallelism from FFTW.|
