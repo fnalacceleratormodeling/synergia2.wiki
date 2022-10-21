@@ -26,8 +26,7 @@ graph TD;
     A[Recompute-matrix]-->C[Reuse-Preconditioner];
     end
     subgraph local-operations
-    B[Recompute-Preconditioner]-->D(Deposit-bunch);
-    C[Reuse-Preconditioner]-->D(Deposit-bunch);
+    D(Deposit-bunch)
     end
     subgraph subcomm-operations
     D(Deposit-bunch)-->E[Build-charge-density-on-subcomms];
