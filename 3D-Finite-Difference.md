@@ -18,26 +18,26 @@ graph TD;
     A[Update Domain]
     end
     subgraph subcomm-operations
-    B[Recompute-matrix];
+    B[Recompute matrix];
     end
-    A[Update Domain]-->B[Recompute-matrix];
+    A[Update Domain]-->B[Recompute matrix];
     subgraph subcomm-operations
-    B[Recompute-matrix]-->C[Recompute-Preconditioner];
-    B[Recompute-matrix]-->D[Reuse-Preconditioner];
-    C[Recompute-Preconditioner]-->G[Solve-on-each-subcomm];
-    D[Reuse-Preconditioner]-->G[Solve-on-each-subcomm]
+    B[Recompute matrix]-->C[Recompute Preconditioner];
+    B[Recompute matrix]-->D[Reuse Preconditioner];
+    C[Recompute Preconditioner]-->G[Solve linear system];
+    D[Reuse Preconditioner]-->G[Solve linear system]
     end
     subgraph local-operations
-    E(Deposit-bunch)
+    E(Deposit bunch)
     end
     subgraph subcomm-operations
-    E(Deposit-bunch)-->F[Build-charge-density-on-subcomms];
-    F[Build-charge-density-on-subcomms]-->G[Solve-on-each-subcomm];
-    G[Solve-on-each-subcomm]-->H[Phi-subcomm-to-local];
+    E(Deposit bunch)-->F[Gather charge density on subcomms];
+    F[Gather charge density on subcomms]-->G[Solve linear system];
+    G[Solve linear system]-->H[Scatter phi to constituent ranks];
     end
     subgraph local-operations
-    H[Phi-subcomm-to-local]-->I(E-fields-on-each-rank);
-    I(E-fields-on-each-rank)-->J(Kick-update-bunch);
+    H[Scatter phi to constituent ranks]-->I(Electric fields calculation);
+    I(Electric fields calculation)-->J(Apply kick to particles in bunch);
     end
 ```
 
