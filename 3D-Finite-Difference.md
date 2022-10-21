@@ -17,6 +17,13 @@ graph TD;
     Update-Domain-->Recompute-matrix;
     Recompute-matrix-->Recompute-Preconditioner;
     Recompute-matrix-->Reuse-Preconditioner;
+    Recompute-Preconditioner-->Deposit-bunch;
+    Reuse-Preconditioner-->Deposit-bunch;
+    Deposit-bunch-->Build-charge-density-on-subcomms;
+    Build-charge-density-on-subcomms-->Solve-on-each-subcomm;
+    Solve-on-each-subcomm-->Phi-subcomm-to-local;
+    Phi-subcomm-to-local-->E-fields-on-each-rank;
+    E-fields-on-each-rank-->Kick-update-bunch;
 ```
 
 ### MPI communications within the solver
