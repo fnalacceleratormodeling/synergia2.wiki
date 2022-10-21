@@ -45,5 +45,10 @@ graph LR;
 ```
 
 ### MPI communications within the solver
+There are two data transferst that occur within each solve:
+* Charge density accumunation on each subcommunicator
+* Phi accumulation on each MPI rank within a subcommunicator.
+
+Both of these transfers are implemented using PETSc Star Forest.
 
 ### Linear solver details
