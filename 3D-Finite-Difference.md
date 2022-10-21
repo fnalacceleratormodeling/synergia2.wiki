@@ -22,10 +22,10 @@ graph TD;
     end
     A[Update Domain]-->B[Recompute matrix];
     subgraph subcomm-operations
-    B[Recompute matrix]-->C[Recompute Preconditioner];
-    B[Recompute matrix]-->D[Reuse Preconditioner];
-    C[Recompute Preconditioner]-->G[Solve linear system];
-    D[Reuse Preconditioner]-->G[Solve linear system]
+    B[Recompute matrix]-->C[Reuse Preconditioner];
+    B[Recompute matrix]-->D[Recompute Preconditioner];
+    C[Reuse Preconditioner]-->G[Solve linear system]
+    D[Recompute Preconditioner]-->G[Solve linear system];
     end
     subgraph local-operations
     E(Deposit bunch)
