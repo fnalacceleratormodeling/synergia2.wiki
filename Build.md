@@ -1,16 +1,14 @@
-# Build Instructions
-
-## Prebuilt installations
+# Prebuilt installations
 
 Synergia3 is available on:
 * **Wilson Cluster**: See [here](https://github.com/fnalacceleratormodeling/synergia2-provisioning/tree/master/devel-3-on-wc).
 * **Docker images** for `x86_64_v2` ISA: See [here](https://github.com/fnalacceleratormodeling/synergia2-containers).
 
-## Build Recipies for popular platorms
+# Build Recipies for popular platorms
 
 Available in the [synergia2-provisioning](https://github.com/fnalacceleratormodeling/synergia2-provisioning) repository.
 
-## Build from source
+# Build from source
 
 ### 0a. Path for non-system packages
 
