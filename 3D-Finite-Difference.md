@@ -7,14 +7,14 @@ Note that the scaled equation is implemented as it reduces the condition number 
 
 
 ## Options
-| Option | Type |Description |
-|  :---:  | :---: | :---: |
-| `shape` | `std::array<int, 3>` | shape of the domain |
-| `scale_thresholds` |   `std::array<double, 3>` | threshold at which preconditioner is rebuilt |
-| `domain_fixed` | `bool` | use a fixed domain? |
-| `n_sigma` | `double` | size of domain is `n_sigma` times stddev along each dimension |
-| `kick_scale` | `double` | scale kicks by this factor |
-| `comm_group_size` | `int` | number of MPI ranks for each subcomminicator | 
+| Option | Type | Default | Description |
+|  :---:  | :---: | :---: | :---: |
+| `shape` | `std::array<int, 3>` | `{32,32,64}` | shape of the domain |
+| `scale_thresholds` |   `std::array<double, 3>` | `{15,15,2.5}` | threshold at which preconditioner is rebuilt |
+| `domain_fixed` | `bool` | `false` | use a fixed domain? |
+| `n_sigma` | `double` | `8` | size of domain is `n_sigma` times stddev along each dimension |
+| `kick_scale` | `double` | `1` | scale kicks by this factor |
+| `comm_group_size` | `int` | `1` | number of MPI ranks for each subcomminicator | 
 
 To fix the domain, call the following function on the options object:
 ```
