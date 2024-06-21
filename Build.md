@@ -42,6 +42,11 @@ or,
 [pixi](https://pixi.sh/latest/) is a package management tool that attempts to present a modern take on conda pacakge management.
 Here is an [article](https://prefix.dev/blog/pixi_a_fast_conda_alternative) that describes the benefits of using it over conda/mamba.
 
+To obtain pixi, run:
+```
+curl -fsSL https://pixi.sh/install.sh | bash
+```
+
 We currently have a `pixi.toml` definition file in the source tree that already defines the following `pixi` environments: `cpu` (also `default`) and `cuda`.
 
 There are the following predefined tasks (with depenedencies defined among them as appropriate):
