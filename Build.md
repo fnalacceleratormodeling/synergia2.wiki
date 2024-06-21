@@ -47,9 +47,11 @@ To obtain pixi, run:
 curl -fsSL https://pixi.sh/install.sh | bash
 ```
 
-We currently have a `pixi.toml` definition file in the source tree that already defines the following `pixi` environments: `cpu` (also `default`) and `cuda`.
+We currently have a `pixi.toml` definition file in the source tree that already defines the following `pixi` environments:
+ - `cpu` (also `default`) 
+ - `cuda`
 
-There are the following predefined tasks (with depenedencies defined among them as appropriate):
+There are also the following predefined tasks (with depenedencies defined among them as appropriate):
 ```
  - build           build synergia3
  - clean           delete build/install directories
