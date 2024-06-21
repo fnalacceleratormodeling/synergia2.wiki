@@ -7,7 +7,7 @@ Synergia3 is available on:
 
 Available in the [synergia2-provisioning](https://github.com/fnalacceleratormodeling/synergia2-provisioning) repository.
 
-# Build from source
+# Obtaining synergia3 source:
 
 ### 0a. Path for non-system packages
 
@@ -36,7 +36,35 @@ or,
     git pull
     git submodule update
 
-### 1. General Linux:
+# Build from source
+
+### 1. Using pixi on linux and macos:
+[pixi](https://pixi.sh/latest/) is a package management tool that attempts to present a modern take on conda pacakge management.
+Here is an [article](https://prefix.dev/blog/pixi_a_fast_conda_alternative) that describes the benefits of using it over conda/mamba.
+
+We currently have a `pixi.toml` definition file in the source tree that already defines the following `pixi` environments: `cpu` (also `default`) and `cuda`.
+
+There are the following predefined tasks (with depenedencies defined among them as appropriate):
+```
+ - build           build synergia3
+ - clean           delete build/install directories
+ - cmake           Run cmake to generate the build recipes
+ - install         install synergia3
+ - test            run test suite
+ - test-failed     re-run failed tests with increased verbosity
+```
+
+For CPU based platforms, the process to configure, build, install and run the test suite `synergia3` is:
+```
+pixi run test
+```
+
+For CUDA-based GPU platforms, the command is:
+```
+pixi run -e cmake test
+```
+
+### 2. General Linux:
 
     CC=gcc CXX=g++ \
     cmake -DCMAKE_INSTALL_PREFIX=$LOCAL_ROOT \
@@ -86,7 +114,7 @@ We allow external installations of cereal and pybind11 (for building the python 
 
 When running on a cluster that uses slurm as the resource allocation manger/job launch tool, we assume that the default launch flags for MPI programs is `srun --mpi=pmix_v3`. If you are using a different version of pmi2/pmix, please pass `-DSRUN_MPI_PMIX=...`.
 
-### 2. Ubuntu 20.04 LTS
+### 3. Ubuntu 20.04 LTS
 
 Out general philosophy is to use the package manager to install as many
 requirements as possible.
@@ -133,7 +161,7 @@ requirements as possible.
     # We build using the system compilers which are recent enough for our needs
     cmake -DCMAKE_BUILD_TYPE=Release -DKokkos_ENABLE_OPENMP=on /path/to/synergia/
 
-### 3. macOS (Intel and M1 Mac)
+### 4. macOS (Intel and M1 Mac)
 
 Our general philosophy is to use Homebrew to install as many requirements as possible.
 See [https://brew.sh](https://brew.sh) for instructions on the installation and use of Homebrew.
