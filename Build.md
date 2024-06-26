@@ -51,14 +51,15 @@ We currently have a `pixi.toml` definition file in the source tree that already 
  - `cpu` (also `default`) 
  - `cuda`
 
-There are also the following predefined tasks (with depenedencies defined among them as appropriate):
+There are also the following predefined tasks (with dependencies defined among them as appropriate):
 ```
  - build           build synergia3
  - clean           delete build/install directories
- - cmake           Run cmake to generate the build recipes
+ - cmake           run cmake to generate the build recipes
  - install         install synergia3
  - test            run test suite
  - test-failed     re-run failed tests with increased verbosity
+ - synergia        launch bash shell with synergia environment enabled 
 ```
 
 For CPU based platforms, the process to configure, build, install and run the test suite `synergia3` is:
@@ -70,6 +71,12 @@ For CUDA-based GPU platforms, the command is:
 ```
 pixi run -e cmake test
 ```
+To run a `synergia` script:
+```
+pixi run synergia
+cd build_pixi/examples/fodo
+python fodo.py
+```
 
 ### 2. General Linux:
 
@@ -78,15 +85,15 @@ pixi run -e cmake test
       -DCMAKE_BUILD_TYPE=Release \
       -DFFTW3_LIBRARY_DIRS=$LOCAL_ROOT/lib \
       -DHDF5_ROOT=$LOCAL_ROOT \
-      -DKokkos_ENABLE_OPENMP=on \
+      -DKokkos_ENABLE_OPENMP=ON \
       /path/to/synergia/
 
 ### Available Build Options
 
 Kokkos options:
 
-    cmake -DKokkos_ENABLE_OPENMP=on/off
-    cmake -DKokkos_ENABLE_CUDA=on/off
+    cmake -DKokkos_ENABLE_OPENMP=ON/OFF
+    cmake -DKokkos_ENABLE_CUDA=ON/OFF
     ...
 
 Enable/disable Python bindings:
@@ -96,6 +103,7 @@ Enable/disable Python bindings:
 Vectorization flags (on M1 Mac must set `-DGSV=DOUBLE`):
 
     cmake -DGSV=DOUBLE|SSE|AVX|AVX512
+For ARM or CUDA, use DOUBLE, for x86_64 use AVX seems to give best performance
 
 Enable/disable simple timer profiling:
 
@@ -103,17 +111,18 @@ Enable/disable simple timer profiling:
 
 ### Option to enable OpenMP backend for kokkos (host-only build)
 
-    cmake -DENABLE_OPENMP=on|off # default is off
+    cmake -DKokkos_ENABLE_OPENMP=on|off # default is off
 
 ### Options to enable CUDA backend for kokkos
 
-    cmake -DENABLE_CUDA=on|off
+    cmake -DKokkos_ENABLE_CUDA=on|off
 
 Please ensure that both OpenMP and CUDA are not enabled together.
 
 Paddings need to be turned off in the CUDA build due to a Kokkos bug https://github.com/kokkos/kokkos/issues/2995
 
-    cmake -DALLOW_PADDING=on|off
+    cmake -DALLOW_PADDING=ON|OFF
+Use OFF for ARM or CUDA, ON for x86_64
 
 ### Other dependencies
 
