@@ -85,15 +85,15 @@ python fodo.py
       -DCMAKE_BUILD_TYPE=Release \
       -DFFTW3_LIBRARY_DIRS=$LOCAL_ROOT/lib \
       -DHDF5_ROOT=$LOCAL_ROOT \
-      -DKokkos_ENABLE_OPENMP=ON \
+      -DENABLE_KOKKOS_BACKEND=OpenMP \
       /path/to/synergia/
 
 ### Available Build Options
 
 Kokkos options:
 
-    cmake -DKokkos_ENABLE_OPENMP=ON/OFF
-    cmake -DKokkos_ENABLE_CUDA=ON/OFF
+    cmake -DENABLE_KOKKOS_BACKEND=OpenMP
+    cmake -DENABLE_KOKKOS_BACKEND=CUDA
     ...
 
 Enable/disable Python bindings:
@@ -108,16 +108,6 @@ For ARM or CUDA, use DOUBLE, for x86_64 use AVX seems to give best performance
 Enable/disable simple timer profiling:
 
     cmake -DSIMPLE_TIMER=on|off # default is off
-
-### Option to enable OpenMP backend for kokkos (host-only build)
-
-    cmake -DKokkos_ENABLE_OPENMP=on|off # default is off
-
-### Options to enable CUDA backend for kokkos
-
-    cmake -DKokkos_ENABLE_CUDA=on|off
-
-Please ensure that both OpenMP and CUDA are not enabled together.
 
 Paddings need to be turned off in the CUDA build due to a Kokkos bug https://github.com/kokkos/kokkos/issues/2995
 
